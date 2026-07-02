@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Threading;
 
 namespace ServerApp
 {
@@ -40,12 +41,6 @@ namespace ServerApp
                     listener.Bind(new IPEndPoint(IPAddress.Any, 49152));
 
                     listener.Listen(5);
-
-                    uiContext.Post(_ =>
-                    {
-                        MessageBox.Show("Сервер очікує підключення...");
-                    }, null);
-
                     while (true)
                     {
                         Socket client = listener.Accept();
@@ -89,7 +84,7 @@ namespace ServerApp
                     using MemoryStream ms = new MemoryStream(imageBuffer);
                     using Bitmap bmp = new Bitmap(ms);
 
-                    uiContext.Post(_ =>
+                    uiContext.Send(_ =>
                     {
                         pictureBox1.Image?.Dispose();
                         pictureBox1.Image = new Bitmap(bmp);
